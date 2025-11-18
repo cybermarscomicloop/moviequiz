@@ -1,0 +1,91 @@
+<div id="quiz"></div>
+<div id="results"></div>
+<button onclick="submitQuiz()">Submit Quiz</button>
+
+<script>
+const quizData = [
+  {
+    question: "In Harry Potter and the Chamber of Secrets, who helps Harry defeat the Basilisk?",
+    options: ["Hermione Granger", "Fawkes the Phoenix", "Dobby", "Ron Weasley"],
+    answer: 1
+  },
+  {
+    question: "In Frozen II, what is the name of the enchanted forest Elsa and Anna explore?",
+    options: ["Arendelle Woods", "Enchanted Hollow", "Northuldra", "Evermore"],
+    answer: 2
+  },
+  {
+    question: "In Avengers: Endgame, which Infinity Stone do Black Widow and Hawkeye travel to retrieve?",
+    options: ["Time Stone", "Soul Stone", "Reality Stone", "Power Stone"],
+    answer: 1
+  },
+  {
+    question: "In Finding Dory, what kind of animal is Hank, who helps Dory?",
+    options: ["Octopus", "Whale", "Sea Turtle", "Seal"],
+    answer: 0
+  },
+  {
+    question: "In Jurassic World, what is the name of the genetically engineered hybrid dinosaur?",
+    options: ["Indoraptor", "Indominus Rex", "Spinosaurus", "Megalosaurus"],
+    answer: 1
+  },
+  {
+    question: "In The Dark Knight, which villain says the line: 'Why so serious?'",
+    options: ["Bane", "Joker", "Scarecrow", "Two-Face"],
+    answer: 1
+  },
+  {
+    question: "In Toy Story 3, what is the name of the pink teddy bear who runs Sunnyside Daycare?",
+    options: ["Lotso", "Big Baby", "Stinky Pete", "Ken"],
+    answer: 0
+  },
+  {
+    question: "In The Lion King, what is the name of Simba’s mother?",
+    options: ["Sarabi", "Nala", "Shenzi", "Kiara"],
+    answer: 0
+  },
+  {
+    question: "In Star Wars: The Force Awakens, who finds Luke Skywalker’s lightsaber in Maz Kanata’s castle?",
+    options: ["Finn", "Rey", "Han Solo", "Poe Dameron"],
+    answer: 1
+  },
+  {
+    question: "In Inside Out, which emotion takes control when Joy and Sadness are lost?",
+    options: ["Fear", "Anger", "Disgust", "Surprise"],
+    answer: 1
+  }
+];
+
+function buildQuiz() {
+  const quizContainer = document.getElementById("quiz");
+  quizContainer.innerHTML = ""; // clear if reloaded
+  quizData.forEach((q, index) => {
+    let questionHTML = `<div style="margin-bottom:15px;">
+      <h3>${index+1}. ${q.question}</h3>`;
+    q.options.forEach((opt, i) => {
+      questionHTML += `
+        <label>
+          <input type="radio" name="question${index}" value="${i}">
+          ${opt}
+        </label><br>`;
+    });
+    questionHTML += "</div>";
+    quizContainer.innerHTML += questionHTML;
+  });
+}
+
+function submitQuiz() {
+  let score = 0;
+  quizData.forEach((q, index) => {
+    const selected = document.querySelector(`input[name="question${index}"]:checked`);
+    if (selected && parseInt(selected.value) === q.answer) {
+      score++;
+    }
+  });
+  document.getElementById("results").innerHTML = 
+    `<h2>You scored ${score} out of ${quizData.length}</h2>`;
+}
+
+// Build quiz immediately when page loads
+buildQuiz();
+</script>
